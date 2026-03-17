@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Hormozi — Marketing Kutubxonasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --yellow: #F5C400;
+    --black: #111111;
+    --white: #ffffff;
+    --yellow-dark: #d4a900;
+    --gray: #f4f4f4;
+    --green-a: #1a9e5c;
+    --green-b: #0f7a42;
+  }
+
+  body {
+    font-family: 'Merriweather', serif;
+    background: var(--white);
+    color: var(--black);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* TOP STRIPE */
+  .stripe {
+    background: var(--black);
+    color: var(--yellow);
+    text-align: center;
+    padding: 11px 20px;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+  }
+
+  /* HEADLINE */
+  .headline {
+    text-align: center;
+    margin-bottom: 52px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--black);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 6px 14px;
+    margin-bottom: 22px;
+  }
+
+  .headline h1 {
+    font-size: clamp(26px, 5.5vw, 44px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 18px;
+  }
+
+  .headline h1 em { font-style: italic; }
+
+  .headline .sub {
+    font-size: 14px;
+    line-height: 1.85;
+    color: #444;
+    font-weight: 300;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    width: 28px;
+    height: 3px;
+    background: var(--yellow);
+    flex-shrink: 0;
+  }
+
+  /* BOOKS */
+  .books-section {
+    margin-bottom: 52px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .book-card { display: flex; flex-direction: column; align-items: center; }
+
+  .book-cover {
+    position: relative;
+    width: 100%;
+    padding-bottom: 145%;
+    margin-bottom: 14px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .book-cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 6px 10px 28px rgba(0,0,0,0.25);
+    transition: transform 0.35s cubic-bezier(.22,.68,0,1.2), box-shadow 0.35s;
+    display: block;
+  }
+
+  .book-card:hover .book-cover img {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 10px 18px 40px rgba(0,0,0,0.32);
+  }
+
+  .book-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--yellow);
+    color: var(--black);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 2px;
+    z-index: 2;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+  }
+
+  .book-card .book-desc {
+    font-size: 11px;
+    color: #555;
+    font-weight: 300;
+    line-height: 1.7;
+    text-align: center;
+  }
+
+  /* COPY */
+  .copy-section {
+    border-left: 4px solid var(--yellow);
+    padding: 4px 0 4px 22px;
+    margin-bottom: 52px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .copy-section p {
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: #333;
+    font-weight: 300;
+  }
+
+  .copy-section p + p { margin-top: 12px; }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 2px solid #f0f0f0;
+    margin: 52px 0;
+  }
+
+  /* BONUSES */
+  .bonus-section {
+    margin-bottom: 52px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .bonus-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .bonus-card {
+    background: var(--gray);
+    border-radius: 4px;
+    padding: 14px 10px 12px;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .bonus-card:hover {
+    border-color: var(--yellow);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  }
+
+  .bonus-img-wrap {
+    width: 52px;
+    height: 68px;
+    margin: 0 auto 10px;
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.18);
+  }
+
+  .bonus-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .bonus-num {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 3px;
+  }
+
+  .bonus-name {
+    font-size: 9.5px;
+    color: #333;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  /* PRICE */
+  .price-block {
+    text-align: center;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.38s ease both;
+  }
+
+  .price-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #999;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+
+  .price-amount {
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 900;
+    color: var(--black);
+    line-height: 1;
+  }
+
+  .price-amount span {
+    font-size: 16px;
+    font-weight: 400;
+    color: #888;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .price-includes {
+    margin-top: 10px;
+    font-size: 11px;
+    color: #777;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  .bonus-note {
+    margin-top: 20px;
+    background: #fffbea;
+    border-left: 4px solid var(--yellow);
+    padding: 14px 18px;
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: #333;
+    font-weight: 400;
+    border-radius: 0 3px 3px 0;
+  }
+
+  /* CTA */
+  .cta-wrap {
+    text-align: center;
+    animation: fadeUp 0.6s 0.42s ease both;
+  }
+
+  .btn-order {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--green-a) 0%, var(--green-b) 100%);
+    color: var(--white);
+    font-family: 'Merriweather', serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 20px 52px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    box-shadow: 5px 5px 0 var(--black);
+    transition: filter 0.2s, transform 0.15s, box-shadow 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-order::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .btn-order:hover {
+    filter: brightness(1.1);
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--black);
+  }
+
+  .btn-order:active {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 var(--black);
+    animation: none;
+  }
+
+  .btn-order {
+    animation: btnWiggle 2.5s ease-in-out infinite;
+  }
+
+  .btn-order:hover {
+    animation: none;
+    filter: brightness(1.1);
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--black);
+  }
+
+  @keyframes btnWiggle {
+    0%   { transform: translate(0, 0) rotate(0deg); box-shadow: 5px 5px 0 var(--black); }
+    15%  { transform: translate(-2px, -2px) rotate(-1deg); box-shadow: 7px 7px 0 var(--black); }
+    30%  { transform: translate(2px, -1px) rotate(1deg); box-shadow: 3px 6px 0 var(--black); }
+    45%  { transform: translate(-1px, 1px) rotate(-0.5deg); box-shadow: 6px 4px 0 var(--black); }
+    60%  { transform: translate(1px, -2px) rotate(0.5deg); box-shadow: 4px 7px 0 var(--black); }
+    75%  { transform: translate(0, 0) rotate(0deg); box-shadow: 5px 5px 0 var(--black); }
+    100% { transform: translate(0, 0) rotate(0deg); box-shadow: 5px 5px 0 var(--black); }
+  }
+
+  /* POPUP */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+
+  .overlay.active { opacity: 1; pointer-events: all; }
+
+  .popup {
+    background: var(--white);
+    max-width: 440px;
+    width: 100%;
+    border-radius: 3px;
+    overflow: hidden;
+    transform: translateY(20px);
+    transition: transform 0.3s;
+    box-shadow: 0 28px 80px rgba(0,0,0,0.35);
+  }
+
+  .overlay.active .popup { transform: translateY(0); }
+
+  .popup-head {
+    background: var(--black);
+    padding: 26px 28px;
+    position: relative;
+  }
+
+  .popup-head .tag {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .popup-head h2 { color: var(--white); font-size: 18px; font-weight: 700; line-height: 1.3; }
+  .popup-head .popup-price {
+    margin-top: 8px;
+    color: var(--yellow);
+    font-size: 20px;
+    font-weight: 900;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 22px; right: 22px;
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 2px;
+    color: var(--white);
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .close-btn:hover { background: rgba(255,255,255,0.15); }
+
+  .popup-body { padding: 28px; }
+
+  .field { margin-bottom: 16px; }
+
+  .field label {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .field .optional-tag {
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: #aaa;
+    font-weight: 400;
+    text-transform: lowercase;
+    margin-left: 6px;
+  }
+
+  .phone-wrap {
+    display: flex;
+    align-items: center;
+    border: 2px solid #e8e8e8;
+    border-radius: 2px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .phone-wrap:focus-within { border-color: var(--yellow); }
+
+  .phone-prefix {
+    background: #f4f4f4;
+    border-right: 2px solid #e8e8e8;
+    padding: 13px 12px;
+    font-size: 13px;
+    font-family: 'Merriweather', serif;
+    color: var(--black);
+    font-weight: 700;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .phone-wrap input {
+    border: none !important;
+    border-radius: 0 !important;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .phone-wrap input:focus { border-color: transparent !important; }
+
+  .field input {
+    width: 100%;
+    border: 2px solid #e8e8e8;
+    border-radius: 2px;
+    padding: 13px 14px;
+    font-family: 'Merriweather', serif;
+    font-size: 13px;
+    color: var(--black);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .field input:focus { border-color: var(--yellow); }
+
+  .btn-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--green-a) 0%, var(--green-b) 100%);
+    color: var(--white);
+    font-family: 'Merriweather', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 16px;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    margin-top: 8px;
+    box-shadow: 4px 4px 0 var(--black);
+    transition: filter 0.2s, transform 0.15s, box-shadow 0.15s;
+  }
+
+  .btn-submit:hover {
+    filter: brightness(1.1);
+    transform: translate(-1px,-1px);
+    box-shadow: 5px 5px 0 var(--black);
+  }
+
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 44px 28px;
+  }
+
+  .success-msg .check {
+    width: 54px; height: 54px;
+    background: var(--yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 22px;
+    font-weight: 900;
+  }
+
+  .success-msg h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  .success-msg p { font-size: 13px; color: #555; font-weight: 300; line-height: 1.8; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 600px) {
+    .stripe {
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      padding: 10px 14px;
+    }
+
+    .page {
+      padding: 36px 16px 60px;
+    }
+
+    .eyebrow {
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .headline {
+      margin-bottom: 36px;
+    }
+
+    .headline h1 {
+      font-size: 24px;
+      line-height: 1.2;
+    }
+
+    .headline .sub {
+      font-size: 13px;
+    }
+
+    .section-label {
+      font-size: 9px;
+    }
+
+    /* Kitoblar: 3 ta qator bo'lib chiqmasin, kichikroq */
+    .books-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .book-card .book-desc {
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .book-badge {
+      font-size: 7px;
+      padding: 3px 6px;
+    }
+
+    .copy-section p {
+      font-size: 13px;
+    }
+
+    /* Bonuslar: 2 ustun */
+    .bonus-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .bonus-img-wrap {
+      width: 44px;
+      height: 58px;
+    }
+
+    .bonus-name {
+      font-size: 9px;
+    }
+
+    .bonus-note {
+      font-size: 12px;
+    }
+
+    .price-amount {
+      font-size: 36px;
+    }
+
+    .btn-order {
+      width: 100%;
+      padding: 18px 24px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+    }
+
+    /* Popup to'liq ekran */
+    .overlay {
+      padding: 0;
+      align-items: flex-end;
+    }
+
+    .popup {
+      max-width: 100%;
+      width: 100%;
+      border-radius: 16px 16px 0 0;
+      max-height: 95vh;
+      overflow-y: auto;
+    }
+
+    .popup-head {
+      padding: 22px 20px;
+    }
+
+    .popup-head h2 {
+      font-size: 16px;
+    }
+
+    .popup-head .popup-price {
+      font-size: 18px;
+    }
+
+    .popup-body {
+      padding: 20px;
+    }
+
+    .field input {
+      font-size: 16px; /* iOS zoom oldini olish */
+      padding: 14px 12px;
+    }
+
+    .phone-prefix {
+      font-size: 14px;
+      padding: 14px 10px;
+    }
+
+    .btn-submit {
+      font-size: 13px;
+      padding: 18px;
+    }
+
+    .btn-telegram {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 12px;
+    }
+
+    .divider {
+      margin: 36px 0;
+    }
+  }
+
+  .btn-telegram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 22px;
+    background: #229ED9;
+    color: white;
+    font-family: "Merriweather", serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 14px 28px;
+    border-radius: 3px;
+    text-decoration: none;
+    box-shadow: 4px 4px 0 var(--black);
+    transition: filter 0.2s, transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-telegram:hover {
+    filter: brightness(1.1);
+    transform: translate(-2px,-2px);
+    box-shadow: 6px 6px 0 var(--black);
+  }
+  .btn-submit.loading {
+    background: linear-gradient(135deg, var(--yellow) 0%, var(--yellow-dark) 100%) !important;
+    color: var(--black) !important;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+  .spinner {
+    display: inline-block;
+    width: 14px; height: 14px;
+    border: 2px solid rgba(0,0,0,0.2);
+    border-top-color: var(--black);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="stripe">Marketing mutaxassislari uchun eng muhim kitoblar</div>
+
+<main class="page">
+
+  <!-- HEADLINE -->
+  <div class="headline">
+    <span class="eyebrow">Alex Hormozi — To'liq to'plam</span>
+    <h1>Marketing darajangizni<br><em>5 baravar o'stiradigan</em> kitoblar to'plami</h1>
+    <p class="sub">Marketolog, SMM mutaxassisi yoki targetolog bo'lsangiz — mijozni jalb qilish, taklif tuzish va daromad modelini qurishni bu to'plamdan o'rganasiz.</p>
+  </div>
+
+  <!-- 3 BOOKS -->
+  <div class="books-section">
+    <div class="section-label">Asosiy kitoblar</div>
+    <div class="books-grid">
+
+      <div class="book-card">
+        <div class="book-cover">
+          <span class="book-badge">$100M</span>
+          <img src="https://i.postimg.cc/nVD4WndM/10.webp" alt="$100M Takliflar">
+        </div>
+        <p class="book-desc">Mijoz "ha" deyishiga majbur bo'ladigan taklif yaratish</p>
+      </div>
+
+      <div class="book-card">
+        <div class="book-cover">
+          <span class="book-badge">$100M</span>
+          <img src="https://i.postimg.cc/brctP26z/11.webp" alt="$100M Lidlar">
+        </div>
+        <p class="book-desc">Har kuni yangi lead oqimini ishga tushirish tizimi</p>
+      </div>
+
+      <div class="book-card">
+        <div class="book-cover">
+          <span class="book-badge">$100M</span>
+          <img src="https://i.postimg.cc/jq7H1R8S/9.webp" alt="$100M Daromad Modellari">
+        </div>
+        <p class="book-desc">Marketing xizmatlarini biznesga aylantirishning formulasi</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- COPY -->
+  <div class="copy-section">
+    <p>Ko'plab marketing mutaxassislari ajoyib kontent yaratadilar, reklama sozlaydilar, analitika o'rganadilar — lekin daromad o'smaydi. Chunki asosiy bo'g'in yetishmaydi: aniq taklif, izchil lead oqimi va to'g'ri narx modeli.</p>
+    <p>Alex Hormozi aynan shu uchta muammoni hal qilgan — va bu kitoblarda hech narsani yashirmaydi. Faqat amaliy tizimlar. O'qib chiqqach, mijozga taklif qilishdan tortib xizmat narxini belgilashgacha — hammasiga boshqacha qaraysiz.</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- BONUSES -->
+  <div class="bonus-section">
+    <div class="section-label">8 ta bonus qo'llanma</div>
+    <div class="bonus-grid">
+
+      <div class="bonus-card">
+        <div class="bonus-img-wrap">
+          <img src="https://i.postimg.cc/cHjNtxQ5/1.webp" alt="Bonus 1">
+        </div>
+        <div class="bonus-num">01</div>
+        <div class="bonus-name">Bonus qo'llanma</div>
+      </div>
+
+      <div class="bonus-card">
+        <div class="bonus-img-wrap">
+          <img src="https://i.postimg.cc/NMLc09rX/2.webp" alt="Bonus 2">
+        </div>
+        <div class="bonus-num">02</div>
+        <div class="bonus-name">Bonus qo'llanma</div>
+      </div>
+
+      <div class="bonus-card">
+        <div class="bonus-img-wrap">
+          <img src="https://i.postimg.cc/50GMQ4w8/3.webp" alt="Bonus 3">
+        </div>
+        <div class="bonus-num">03</div>
+        <div class="bonus-name">Bonus qo'llanma</div>
+      </div>
+
+      <div class="bonus-card">
+        <div class="bonus-img-wrap">
+          <img src="https://i.postimg.cc/cHjNtxQX/4.webp" alt="Bonus 4">
+        </div>
+        <div class="bonus-num">04</div>
+        <div class="bonus-name">Bonus qo'llanma</div>
+      </div>
+
+      <div class="bonus-card">
+        <div class="bonus-img-wrap">
+          <img src="https://i.postimg.cc/RF8zJScT/5.webp" alt="Bonus 5">
+        </div>
+        <div class="bonus-num">05</div>
+        <div class="bonus-name">Bonus qo'llanma</div>
+      </div>
+
+      <div class="bonus-card">
+        <div class="bonus-img-wrap">
+          <img src="https://i.postimg.cc/QtPrK8pJ/6.webp" alt="Bonus 6">
+        </div>
+        <div class="bonus-num">06</div>
+        <div class="bonus-name">Bonus qo'llanma</div>
+      </div>
+
+      <div class="bonus-card">
+        <div class="bonus-img-wrap">
+          <img src="https://i.postimg.cc/QtV3M9Wf/7.webp" alt="Bonus 7">
+        </div>
+        <div class="bonus-num">07</div>
+        <div class="bonus-name">Bonus qo'llanma</div>
+      </div>
+
+      <div class="bonus-card">
+        <div class="bonus-img-wrap">
+          <img src="https://i.postimg.cc/W3tv4FJn/8.webp" alt="Bonus 8">
+        </div>
+        <div class="bonus-num">08</div>
+        <div class="bonus-name">Bonus qo'llanma</div>
+      </div>
+
+    </div>
+  <p class="bonus-note">⚠️ Bu qo'llanmalarsiz siz kitoblarni amalda to'liq qo'llolmaysiz — ular nazariyani amaliyotga bog'laydigan ko'prik.</p>
+  </div>
+
+  <!-- PRICE -->
+  <div class="price-block">
+    <p class="price-label">To'plam narxi</p>
+    <div class="price-amount">795 000 <span>so'm</span></div>
+    <p class="price-includes">3 ta kitob + 8 ta bonus qo'llanma</p>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-wrap">
+    <button class="btn-order" onclick="openPopup()">Hoziroq buyurtma berish →</button>
+  </div>
+
+</main>
+
+<!-- POPUP -->
+<div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+  <div class="popup">
+    <div class="popup-head">
+      <p class="tag">Buyurtma</p>
+      <h2>Alex Hormozi<br>To'liq to'plam</h2>
+      <div class="popup-price">795 000 so'm</div>
+      <button class="close-btn" onclick="closePopup()">✕</button>
+    </div>
+    <div class="popup-body" id="formArea">
+      <div class="field">
+        <label>Ism Familiya</label>
+        <input type="text" id="name" placeholder="Sardor Toshmatov">
+      </div>
+      <div class="field">
+        <label>Telefon raqam</label>
+        <div class="phone-wrap">
+          <span class="phone-prefix">🇺🇿 +998</span>
+          <input type="tel" id="phone" placeholder="90 123 45 67" maxlength="12">
+        </div>
+      </div>
+      <div class="field">
+        <label>Telegram <span class="optional-tag">— ixtiyoriy</span></label>
+        <input type="text" id="telegram" placeholder="@username">
+      </div>
+      <button class="btn-submit" id="submitBtn" onclick="submitOrder()">Kitoblarni olishni xohlayman →</button>
+    </div>
+    <div class="success-msg" id="successMsg">
+      <div class="check">✓</div>
+      <h3>Zo'r tanlov!</h3>
+      <p>Ma'lumotlaringiz muvaffaqiyatli saqlandi.<br><br>Hoziroq ma'lumot olishni xohlaysizmi?<br>Unda bizga telegramdan yozing — tez javob beramiz!</p>
+      <a href="https://t.me/founders_ms" target="_blank" class="btn-telegram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white" style="flex-shrink:0;margin-right:8px"><path d="M21.8 2.2L1.3 10.1c-1.3.5-1.3 1.3-.2 1.6l5.1 1.6 11.8-7.5c.6-.4 1.1-.2.7.2L8.4 16.6l-.4 5.2c.6 0 .9-.3 1.2-.6l2.9-2.8 6 4.4c1.1.6 1.9.3 2.1-.9l3.5-17.1c.4-1.5-.6-2.2-1.9-1.6z"/></svg>
+        Telegramda yozish
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openPopup() {
+    document.getElementById('overlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePopup() {
+    document.getElementById('overlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('overlay')) closePopup();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePopup(); });
+
+  // Phone: faqat raqam qabul qilsin
+  const phoneInput = document.getElementById('phone');
+  phoneInput.addEventListener('input', () => {
+    phoneInput.value = phoneInput.value.replace(/\D/g, '');
+  });
+  phoneInput.addEventListener('keydown', e => {
+    const allowed = ['Backspace','Delete','ArrowLeft','ArrowRight','Tab'];
+    if (!allowed.includes(e.key) && !/^\d$/.test(e.key)) e.preventDefault();
+  });
+
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwG2kyejJJHAv91tKHTsjgHzMtO-jKR60fCx_UnIDYfXUwz2AIKqpOJ0Gfs9DCO0cWq/exec';
+
+  function submitOrder() {
+    const name     = document.getElementById('name').value.trim();
+    const phone    = document.getElementById('phone').value.trim();
+    const telegram = document.getElementById('telegram').value.trim();
+    if (!name || !phone) { alert('Iltimos, ism va telefon raqamni kiriting.'); return; }
+
+    const btn = document.getElementById('submitBtn');
+    btn.classList.add('loading');
+    btn.innerHTML = '<span class="spinner"></span>Saqlanmoqda...';
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, phone, telegram })
+    })
+    .then(() => {
+      document.getElementById('formArea').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    })
+    .catch(() => {
+      document.getElementById('formArea').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    });
+  }
+</script>
+</body>
+</html>
